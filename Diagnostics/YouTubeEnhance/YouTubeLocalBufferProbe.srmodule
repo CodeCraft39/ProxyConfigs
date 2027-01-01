@@ -1,0 +1,17 @@
+#!name=YouTube Local Buffering Probe
+#!desc=Temporary Shadowrocket test with synthetic responses and isolated Local processing
+#!openUrl=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/YouTubeLocalBufferProbe.srmodule
+
+# Deploy the separate fixture Worker first. Keep YouTube closed and VPN logging on.
+# Open https://youtube-enhance-buffer-probe.hermanworkstk.workers.dev/probe
+# No response rule for /v1/base/. Other paths use production Local body settings.
+# If interrupted, reconnect and reopen the page in the same browser to save results.
+# Disable this module after testing. No YouTube hosts or Relay credentials required.
+
+[Script]
+youtube.buffer.page = type=http-request,pattern=^https:\/\/youtube-enhance-buffer-probe\.hermanworkstk\.workers\.dev\/probe$,requires-body=0,engine=webview,script-path=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/sr-buffer-page.js
+youtube.buffer.pass = type=http-response,pattern=^https:\/\/youtube-enhance-buffer-probe\.hermanworkstk\.workers\.dev\/v1\/buffer\/(4|16|32|64)\/(normal|pair|slow)\/[0-9]{13}-[0-9]+$,requires-body=1,max-size=-1,binary-body-mode=1,engine=webview,script-path=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/sr-buffer-pass.js
+youtube.buffer.local = type=http-response,pattern=^https:\/\/youtube-enhance-buffer-probe\.hermanworkstk\.workers\.dev\/v1\/local\/(4|16|32|64)\/(normal|pair|slow)\/[0-9]{13}-[0-9]+$,requires-body=1,max-size=-1,binary-body-mode=1,engine=webview,script-path=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/sr-buffer-local.js
+
+[MITM]
+hostname = %APPEND% youtube-enhance-buffer-probe.hermanworkstk.workers.dev
