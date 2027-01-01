@@ -2,10 +2,12 @@
 #!desc=Independent Shadowrocket tests for large playback responses and repeated buffering
 #!openUrl=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/YouTubeLocalBufferProbe.srmodule
 
-# Page and hooks sr-buffer-20270101.4 use the existing .1 fixture Worker.
+# Page and hooks sr-buffer-20270101.5 use the existing .1 fixture Worker.
 # Refresh this module and its scripts. Keep YouTube closed and VPN logging on.
 # Start a fresh VPN session and reopen the page for each test.
 # F loads the full bundle without filtering. G replaces the body with a marked copy.
+# H and I use request scripts to fetch a fixed fixture with $httpClient.post.
+# H returns the original bytes. I filters locally. Neither uses a response hook.
 # Open https://youtube-enhance-buffer-probe.hermanworkstk.workers.dev/probe
 # Only the reserved F and G IDs on /v1/base/ have a response rule.
 # Save each JSON and matching VPN log. If interrupted, save the log first,
@@ -19,6 +21,9 @@ youtube.buffer.local = type=http-response,pattern=^https:\/\/youtube-enhance-buf
 
 youtube.buffer.bundle = type=http-response,pattern=^https:\/\/youtube-enhance-buffer-probe\.hermanworkstk\.workers\.dev\/v1\/base\/64\/normal\/[0-9]{13}-10[1-4]$,requires-body=1,max-size=-1,binary-body-mode=1,engine=webview,script-path=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/sr-buffer-bundle.js
 youtube.buffer.replace = type=http-response,pattern=^https:\/\/youtube-enhance-buffer-probe\.hermanworkstk\.workers\.dev\/v1\/base\/64\/normal\/[0-9]{13}-20[1-4]$,requires-body=1,max-size=-1,binary-body-mode=1,engine=webview,script-path=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/sr-buffer-replace.js
+
+youtube.buffer.fetch = type=http-request,timeout=30,pattern=^https:\/\/youtube-enhance-buffer-probe\.hermanworkstk\.workers\.dev\/v1\/fetch\/64\/normal\/[0-9]{13}-30[1-4]$,requires-body=0,binary-body-mode=1,engine=webview,script-path=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/sr-buffer-fetch.js
+youtube.buffer.fetch.local = type=http-request,timeout=30,pattern=^https:\/\/youtube-enhance-buffer-probe\.hermanworkstk\.workers\.dev\/v1\/fetch-local\/64\/normal\/[0-9]{13}-40[1-4]$,requires-body=0,binary-body-mode=1,engine=webview,script-path=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/sr-buffer-fetch-local.js
 
 [MITM]
 hostname = %APPEND% youtube-enhance-buffer-probe.hermanworkstk.workers.dev

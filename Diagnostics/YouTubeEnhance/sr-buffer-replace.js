@@ -1,8 +1,8 @@
-// Generated Shadowrocket diagnostic. Fixed synthetic data only. sr-buffer-20270101.4
+// Generated Shadowrocket diagnostic. Fixed synthetic data only. sr-buffer-20270101.5
 // Diagnostic wrapper. Shadowrocket buffers the response before entry.
 (() => {
   const mode = 'replace';
-  const build = 'sr-buffer-20270101.4';
+  const build = 'sr-buffer-20270101.5';
   const fixtureBuild = 'sr-buffer-20270101.1';
   const origin = 'https://youtube-enhance-buffer-probe.hermanworkstk.workers.dev';
   const start = Date.now();
