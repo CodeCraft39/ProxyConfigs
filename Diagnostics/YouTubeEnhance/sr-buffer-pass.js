@@ -1,8 +1,9 @@
-// Generated Shadowrocket diagnostic. Fixed synthetic data only. sr-buffer-20270101.1
-// Diagnostic wrapper. Shadowrocket buffers both hooked paths before entry.
+// Generated Shadowrocket diagnostic. Fixed synthetic data only. sr-buffer-20270101.4
+// Diagnostic wrapper. Shadowrocket buffers the response before entry.
 (() => {
   const mode = 'buffer';
-  const build = 'sr-buffer-20270101.1';
+  const build = 'sr-buffer-20270101.4';
+  const fixtureBuild = 'sr-buffer-20270101.1';
   const origin = 'https://youtube-enhance-buffer-probe.hermanworkstk.workers.dev';
   const start = Date.now();
   let done = false;
@@ -18,14 +19,20 @@
   }
   if (typeof $task !== 'undefined' || typeof $response === 'undefined' ||
       typeof $request === 'undefined' || ($request.method && $request.method !== 'POST')) return finish({});
-  const base = origin + '/v1/' + mode + '/';
+  // The deployed Worker accepts the base fixture with a three-digit request ID.
+  // Reserve 101–104 for F and 201–204 for G. Matrix IDs never exceed 45.
+  const control = mode==='bundle' || mode==='replace';
+  const fixtureMode = control ? 'base' : mode;
+  const base = origin + '/v1/' + fixtureMode + '/';
   const match = $request.url?.startsWith(base) &&
     /^([0-9]+)\/(normal|pair|slow)\/(\d{13}-\d{1,3})$/.exec($request.url.slice(base.length));
   if (!match || !['4','16','32','64'].includes(match[1])) return finish({});
   id = match[3];
+  if (control && (match[1]!=='64' || match[2]!=='normal' ||
+      !(mode==='bundle' ? /-10[1-4]$/ : /-20[1-4]$/).test(id))) return finish({});
   const original = $response.headers || {};
   const fixture = Object.keys(original).find(k => k.toLowerCase() === 'x-yte-fixture');
-  if (!fixture || original[fixture] !== [build,mode,...match.slice(1)].join('/')) return finish({});
+  if (!fixture || original[fixture] !== [fixtureBuild,fixtureMode,...match.slice(1)].join('/')) return finish({});
   log('entered');
   try {
     const body = $response.body ?? $response.bodyBytes;
@@ -37,7 +44,7 @@
     const headers = {};
     for (const name of Object.keys(original)) {
       if (/^x-yte-hook$/i.test(name)) continue;
-      if (mode==='local' && /^(?:content-length|transfer-encoding)$/i.test(name)) continue;
+      if ((mode==='local'||mode==='replace') && /^(?:content-length|transfer-encoding)$/i.test(name)) continue;
       headers[name] = original[name];
     }
     function send(output, backend) {

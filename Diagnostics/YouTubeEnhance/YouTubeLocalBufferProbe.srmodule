@@ -2,12 +2,12 @@
 #!desc=Independent Shadowrocket tests for large playback responses and repeated buffering
 #!openUrl=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/YouTubeLocalBufferProbe.srmodule
 
-# Page sr-buffer-20270101.3 uses the existing .1 fixture Worker and hooks.
-# Refresh sr-buffer-page.js. Keep YouTube closed and VPN logging on.
+# Page and hooks sr-buffer-20270101.4 use the existing .1 fixture Worker.
+# Refresh this module and its scripts. Keep YouTube closed and VPN logging on.
 # Start a fresh VPN session and reopen the page for each test.
-# D runs four 4 MiB Full Local requests. E repeats pass-through then Full Local twice.
+# F loads the full bundle without filtering. G replaces the body with a marked copy.
 # Open https://youtube-enhance-buffer-probe.hermanworkstk.workers.dev/probe
-# No response rule for /v1/base/. Other paths use production Local body settings.
+# Only the reserved F and G IDs on /v1/base/ have a response rule.
 # Save each JSON and matching VPN log. If interrupted, save the log first,
 # then reconnect and reopen the page in the same browser to recover results.
 # Disable this module after testing. No YouTube hosts or Relay credentials required.
@@ -16,6 +16,9 @@
 youtube.buffer.page = type=http-request,pattern=^https:\/\/youtube-enhance-buffer-probe\.hermanworkstk\.workers\.dev\/probe$,requires-body=0,engine=webview,script-path=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/sr-buffer-page.js
 youtube.buffer.pass = type=http-response,pattern=^https:\/\/youtube-enhance-buffer-probe\.hermanworkstk\.workers\.dev\/v1\/buffer\/(4|16|32|64)\/(normal|pair|slow)\/[0-9]{13}-[0-9]+$,requires-body=1,max-size=-1,binary-body-mode=1,engine=webview,script-path=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/sr-buffer-pass.js
 youtube.buffer.local = type=http-response,pattern=^https:\/\/youtube-enhance-buffer-probe\.hermanworkstk\.workers\.dev\/v1\/local\/(4|16|32|64)\/(normal|pair|slow)\/[0-9]{13}-[0-9]+$,requires-body=1,max-size=-1,binary-body-mode=1,engine=webview,script-path=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/sr-buffer-local.js
+
+youtube.buffer.bundle = type=http-response,pattern=^https:\/\/youtube-enhance-buffer-probe\.hermanworkstk\.workers\.dev\/v1\/base\/64\/normal\/[0-9]{13}-10[1-4]$,requires-body=1,max-size=-1,binary-body-mode=1,engine=webview,script-path=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/sr-buffer-bundle.js
+youtube.buffer.replace = type=http-response,pattern=^https:\/\/youtube-enhance-buffer-probe\.hermanworkstk\.workers\.dev\/v1\/base\/64\/normal\/[0-9]{13}-20[1-4]$,requires-body=1,max-size=-1,binary-body-mode=1,engine=webview,script-path=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/sr-buffer-replace.js
 
 [MITM]
 hostname = %APPEND% youtube-enhance-buffer-probe.hermanworkstk.workers.dev
