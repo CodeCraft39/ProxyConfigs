@@ -2,9 +2,10 @@
 #!desc=Independent Shadowrocket tests for large playback responses and repeated buffering
 #!openUrl=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/YouTubeLocalBufferProbe.srmodule
 
-# Page sr-buffer-20270101.2 uses the existing .1 fixture Worker and hooks.
+# Page sr-buffer-20270101.3 uses the existing .1 fixture Worker and hooks.
 # Refresh sr-buffer-page.js. Keep YouTube closed and VPN logging on.
-# Start a fresh VPN session and reopen this page separately for A, B and C.
+# Start a fresh VPN session and reopen the page for each test.
+# D runs four 4 MiB Full Local requests. E repeats pass-through then Full Local twice.
 # Open https://youtube-enhance-buffer-probe.hermanworkstk.workers.dev/probe
 # No response rule for /v1/base/. Other paths use production Local body settings.
 # Save each JSON and matching VPN log. If interrupted, save the log first,
