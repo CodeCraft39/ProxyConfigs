@@ -1,0 +1,19 @@
+#!name=YouTube Local Buffering Probe (J and K)
+#!desc=Compare request-side delivery with the fixture Worker outside MITM
+#!openUrl=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/YouTubeLocalBufferSplitProbe.srmodule
+
+# sr-buffer-20270101.6 uses the existing .1 fixture Worker.
+# Disable the A–I module and any other MITM rules covering the fixture Worker.
+# Only the local page and its two request paths need MITM on example.com.
+# Keep YouTube closed, enable VPN logging and restart Shadowrocket before each run.
+# Open https://example.com/yt-sr-local-buffer in a regular browser tab.
+# Save each JSON and VPN log. Save the log before reconnecting if interrupted.
+# Disable this module after testing. No production scripts or credentials required.
+
+[Script]
+youtube.buffer.split.page = type=http-request,pattern=^https:\/\/example\.com\/yt-sr-local-buffer$,requires-body=0,engine=webview,script-path=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/sr-buffer-split-page.js
+youtube.buffer.split.fetch = type=http-request,timeout=30,pattern=^https:\/\/example\.com\/yt-sr-local-buffer\/v1\/fetch\/64\/normal\/[0-9]{13}-50[1-4]$,requires-body=0,binary-body-mode=1,engine=webview,script-path=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/sr-buffer-split-fetch.js
+youtube.buffer.split.fetch.local = type=http-request,timeout=30,pattern=^https:\/\/example\.com\/yt-sr-local-buffer\/v1\/fetch-local\/64\/normal\/[0-9]{13}-60[1-4]$,requires-body=0,binary-body-mode=1,engine=webview,script-path=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/sr-buffer-split-fetch-local.js
+
+[MITM]
+hostname = %APPEND% example.com

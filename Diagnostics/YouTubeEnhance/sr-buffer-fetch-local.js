@@ -1,15 +1,16 @@
-// Generated Shadowrocket diagnostic. Fixed synthetic data only. sr-buffer-20270101.5
-// Request hook only. The internal POST uses an unhooked base fixture on the same Worker.
+// Generated Shadowrocket diagnostic. Fixed synthetic data only. sr-buffer-20270101.6
+// Request hook only. Never derive the internal Worker URL from the browser request.
 (() => {
   const mode = 'fetch-local';
-  const build = 'sr-buffer-20270101.5';
+  const build = 'sr-buffer-20270101.6';
   const fixtureBuild = 'sr-buffer-20270101.1';
   const origin = 'https://youtube-enhance-buffer-probe.hermanworkstk.workers.dev';
+  const outer = 'https://youtube-enhance-buffer-probe.hermanworkstk.workers.dev';
   const start = Date.now();
-  const path = origin + '/v1/' + mode + '/64/normal/';
+  const path = outer + '/v1/' + mode + '/64/normal/';
   const id = typeof $request !== 'undefined' && $request.url?.startsWith(path)
     ? $request.url.slice(path.length) : '';
-  const validId = mode==='fetch' ? /^\d{13}-30[1-4]$/ : /^\d{13}-40[1-4]$/;
+  const validId = /^\d{13}-40[1-4]$/;
   if (typeof $task !== 'undefined' || typeof $response !== 'undefined' || !validId.test(id)) {
     return $done({});
   }
@@ -442,7 +443,7 @@ THE SOFTWARE.
   }
   log('entered');
   try {
-    if ($request.method!=='POST' || header($request.headers,'origin')!==origin ||
+    if ($request.method!=='POST' || header($request.headers,'origin')!==outer ||
         header($request.headers,'x-yte-probe')!==fixtureBuild) return fail('invalid-request',403);
     // Limit the whole operation, including async filtering. The deadline cannot
     // abort the native transport. Ignore any callback after completion.

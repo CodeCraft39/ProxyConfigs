@@ -2,7 +2,8 @@
 #!desc=Independent Shadowrocket tests for large playback responses and repeated buffering
 #!openUrl=https://raw.githubusercontent.com/CodeCraft39/ProxyConfigs/main/Diagnostics/YouTubeEnhance/YouTubeLocalBufferProbe.srmodule
 
-# Page and hooks sr-buffer-20270101.5 use the existing .1 fixture Worker.
+# Page and hooks sr-buffer-20270101.6 use the existing .1 fixture Worker.
+# Disable this module before running the separate J and K probe.
 # Refresh this module and its scripts. Keep YouTube closed and VPN logging on.
 # Start a fresh VPN session and reopen the page for each test.
 # F loads the full bundle without filtering. G replaces the body with a marked copy.
